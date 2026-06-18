@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Exam — Principles of U.S. Immigration Law</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+  :root {
+    --navy: #1A2744; --navy2: #243460; --gold: #B8962E; --gold2: #D4AF5A;
+    --green: #1A5C2A; --lgreen: #EAF4EC; --red: #8B1C1C; --lred: #FDF0F0;
+    --amber: #7A5200; --lamber: #FFF8E7; --blue: #1C3F6E; --lblue: #EEF2FF;
+    --gray: #9B9590; --lgray: #E8E3D8; --paper: #F5F1E8;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Calibri, Arial, sans-serif; background: var(--paper); margin: 0; padding: 0; color: #222; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 60px; }
+  .header { background: var(--navy); padding: 22px 20px; text-align: center; }
+  .header img { height: 52px; margin-bottom: 10px; }
+  .header h1 { color: #fff; font-size: 22px; margin: 4px 0 2px; }
+  .header p { color: var(--gold2); font-size: 13px; margin: 0; }
+  .goldbar { height: 5px; background: var(--gold); }
+  .screenshot-banner { background: #1a1a1a; border: 3px solid var(--gold); border-radius: 8px; padding: 18px 18px; margin: 18px 0; }
+  .screenshot-banner b { color: var(--gold2); font-size: 17px; display: block; margin-bottom: 6px; }
+  .screenshot-banner p { margin: 0; font-size: 15.5px; color: #fff; line-height: 1.55; font-weight: 600; }
+  .ai-banner { background: var(--lred); border: 2px solid var(--red); border-radius: 6px; padding: 14px 16px; margin: 18px 0; }
+  .ai-banner b { color: var(--red); }
+  .ai-banner p { margin: 6px 0 0; font-size: 13px; color: #5A0000; line-height: 1.5; }
+  .info-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+  .info-pill { flex: 1; min-width: 130px; background: #fff; border: 1px solid var(--lgray); border-radius: 6px; padding: 10px 12px; text-align: center; }
+  .info-pill .lbl { font-size: 10px; color: var(--gray); text-transform: uppercase; letter-spacing: 0.5px; }
+  .info-pill .val { font-size: 13px; color: var(--navy); font-weight: 600; margin-top: 3px; }
+  .section-title { background: var(--navy2); color: #fff; padding: 10px 14px; border-radius: 6px; font-size: 15px; font-weight: 600; margin: 26px 0 12px; }
+  .section-sub { font-size: 12.5px; color: #555; margin: -6px 0 14px; font-style: italic; }
+  .student-form { background: #fff; border: 1px solid var(--lgray); border-radius: 8px; padding: 16px; margin-bottom: 10px; }
+  .student-form label { display: block; font-size: 12.5px; color: var(--navy); font-weight: 600; margin: 10px 0 4px; }
+  .student-form input, .student-form select { width: 100%; padding: 9px 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; }
+  .qcard { background: #fff; border: 1px solid var(--lgray); border-radius: 8px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .qnum { display: inline-block; background: var(--navy); color: var(--gold2); font-weight: 700; font-size: 12px; padding: 3px 9px; border-radius: 12px; margin-bottom: 8px; }
+  .qtext { font-size: 14.5px; color: #1a1a1a; line-height: 1.5; margin-bottom: 12px; font-weight: 500; }
+  .multi-note { display: inline-block; background: var(--lamber); color: var(--amber); font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-left: 6px; }
+  .choice { display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px; border: 1px solid #e3e3e3; border-radius: 6px; margin-bottom: 7px; cursor: pointer; transition: background 0.15s; }
+  .choice:hover { background: #f7f9fc; }
+  .choice input { margin-top: 3px; flex-shrink: 0; }
+  .choice span { font-size: 13.5px; line-height: 1.4; }
+  .choice.selected { background: var(--lblue); border-color: var(--blue); }
+  .tf-buttons { display: flex; gap: 10px; margin-bottom: 10px; }
+  .tf-btn { flex: 1; padding: 10px; text-align: center; border: 2px solid #ddd; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; color: #555; }
+  .tf-btn.true-sel { border-color: var(--green); background: var(--lgreen); color: var(--green); }
+  .tf-btn.false-sel { border-color: var(--red); background: var(--lred); color: var(--red); }
+  .fix-box { display: none; margin-top: 8px; }
+  .fix-box.show { display: block; }
+  .fix-box label { font-size: 12px; color: var(--red); font-weight: 600; display: block; margin-bottom: 4px; }
+  .fix-box textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px; font-family: inherit; min-height: 50px; resize: vertical; }
+  .match-table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+  .match-table td { padding: 8px 6px; border-bottom: 1px solid #eee; font-size: 13.5px; vertical-align: middle; }
+  .match-table .formcell { font-weight: 700; color: var(--navy); }
+  .match-table select { width: 70px; padding: 6px; border: 1px solid #ccc; border-radius: 5px; font-size: 13px; }
+  .def-list { background: var(--paper); border-radius: 6px; padding: 12px 14px; margin: 10px 0 16px; font-size: 12.5px; line-height: 1.7; color: #444; }
+  .progress-bar { position: sticky; top: 0; z-index: 100; background: #fff; border-bottom: 2px solid var(--gold); padding: 10px 16px; display: flex; align-items: center; gap: 12px; }
+  .progress-track { flex: 1; height: 8px; background: #eee; border-radius: 4px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--gold); transition: width 0.2s; }
+  .progress-text { font-size: 12px; color: var(--navy); font-weight: 600; white-space: nowrap; }
+  .submit-section { text-align: center; margin: 30px 0; }
+  .submit-btn { background: var(--navy); color: #fff; border: none; padding: 16px 40px; font-size: 16px; font-weight: 700; border-radius: 8px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+  .submit-btn:hover { background: var(--navy2); }
+  .submit-btn:disabled { background: #aaa; cursor: not-allowed; }
+  .status-msg { margin-top: 14px; font-size: 13.5px; }
+  .status-msg.sending { color: var(--amber); }
+  .status-msg.success { color: var(--green); font-weight: 600; }
+  .status-msg.error { color: var(--red); }
+  .result-card { background: #fff; border: 2px solid var(--green); border-radius: 10px; padding: 24px; text-align: center; margin: 20px 0; }
+  .result-card h2 { color: var(--navy); margin-top: 0; }
+  .result-score { font-size: 42px; font-weight: 800; color: var(--green); margin: 10px 0; }
+  .result-screenshot-reminder { background: #1a1a1a; border: 3px solid var(--gold); border-radius: 8px; padding: 16px; margin-top: 16px; }
+  .result-screenshot-reminder b { color: var(--gold2); font-size: 16px; display: block; margin-bottom: 4px; }
+  .result-screenshot-reminder p { color: #fff; font-size: 14px; margin: 0; font-weight: 600; line-height: 1.5; }
+  .footer-note { text-align: center; font-size: 11px; color: var(--gray); margin-top: 30px; line-height: 1.6; }
+  .warning-banner { background: #ffe6e6; border: 2px solid var(--red); padding: 14px; text-align: center; color: var(--red); font-weight: 600; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<div id="warningBanner"></div>
+
+<div class="header">
+  <img src="data:image/jpeg;base64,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" alt="Approach ISC" />
+  <h1>FINAL EXAM</h1>
+  <p>Principles of U.S. Immigration Law &middot; Spring 2026 &middot; Weeks 1&ndash;10</p>
+</div>
+<div class="goldbar"></div>
+
+<div class="progress-bar" id="progressBar" style="display:none;">
+  <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%;"></div></div>
+  <div class="progress-text" id="progressText">0 / 0 answered</div>
+</div>
+
+<div class="wrap">
+
+  <div class="screenshot-banner">
+    <b>&#128247; TAKE A SCREENSHOT OF YOUR RESULTS</b>
+    <p>Before you close this page, take a screenshot of your final results screen showing your score.
+    Keep it as proof of submission in case of a system glitch or technical issue. This applies to your
+    multiple choice and matching results shown after you submit.</p>
+  </div>
+
+  <div class="ai-banner">
+    <b>&#9888; ACADEMIC INTEGRITY NOTICE</b>
+    <p>This is an individual, closed-resource final exam. The use of AI tools (including but not limited to
+    ChatGPT, Claude, Gemini, Copilot, or any other generative AI assistant) to answer any question on this
+    exam is <b>strictly prohibited</b> and will be treated as a violation of academic integrity. Answer based
+    on your own understanding of the material from this course.</p>
+  </div>
+
+  <div class="info-bar">
+    <div class="info-pill"><div class="lbl">Format</div><div class="val">Mixed Question Types</div></div>
+    <div class="info-pill"><div class="lbl">Coverage</div><div class="val">Weeks 1&ndash;10</div></div>
+    <div class="info-pill"><div class="lbl">Total Points</div><div class="val">100</div></div>
+    <div class="info-pill"><div class="lbl">Weight</div><div class="val">40% of Final Grade</div></div>
+  </div>
+
+  <div class="student-form" id="studentForm">
+    <div class="section-title" style="margin-top:0;">Student Information</div>
+    <label for="studentName">Full Name</label>
+    <input type="text" id="studentName" placeholder="Enter your full name" />
+    <label for="studentGroup">Campus / Group</label>
+    <select id="studentGroup">
+      <option value="">Select your group...</option>
+      <option value="Marlborough">Marlborough</option>
+      <option value="Allston">Allston</option>
+      <option value="Online">Online</option>
+    </select>
+    <button class="submit-btn" style="margin-top:16px; width:100%;" onclick="startExam()">Begin Final Exam</button>
+  </div>
+
+  <div id="examBody" style="display:none;"></div>
+
+  <div class="submit-section" id="submitSection" style="display:none;">
+    <button class="submit-btn" id="submitBtn" onclick="submitExam()">Submit Final Exam</button>
+    <div class="status-msg" id="statusMsg"></div>
+  </div>
+
+  <div id="resultCard" style="display:none;"></div>
+
+  <div class="footer-note">
+    Approach International Student Center &middot; Principles of U.S. Immigration Law &middot; Spring 2026<br/>
+    This exam is for course assessment purposes only.
+  </div>
+
+</div>
+
+<script>
+const EMAILJS_PUBLIC_KEY  = "E6WWl9a9Jt0W1B7HK";
+const EMAILJS_SERVICE_ID  = "service_nyb3ngt";
+const EMAILJS_TEMPLATE_ID = "template_vnatkct";
+const emailConfigured = !EMAILJS_PUBLIC_KEY.includes("YOUR_");
+
+if (emailConfigured) {
+  emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+} else {
+  document.getElementById('warningBanner').innerHTML =
+    '<div class="warning-banner">EmailJS is not configured. Results will not be emailed until this is fixed.</div>';
+}
+
+const MC_SINGLE = [{"q": "A student wants to know which federal agency she should contact to correct an error on her electronic Form I-94. Which agency is responsible for I-94 records?", "choices": ["USCIS \u2014 U.S. Citizenship and Immigration Services", "CBP \u2014 Customs and Border Protection", "DOL \u2014 Department of Labor", "EOIR \u2014 Executive Office for Immigration Review"], "answer": 1, "pts": 4}, {"q": "An F-1 student's visa stamp in her passport expired six months ago, but her Form I-94 shows 'D/S.' Which statement is most accurate?", "choices": ["She is out of status because her visa expired.", "She remains in valid F-1 status as long as she maintains her student requirements; the expired visa stamp only matters if she travels internationally and needs to re-enter.", "She must leave the U.S. within 30 days of the visa expiring.", "Her D/S automatically converts to a fixed one-year admission once the visa expires."], "answer": 1, "pts": 4}, {"q": "A student's F-1 visa stamp in her passport has expired, but she has no plans to travel internationally. Does this expired visa stamp affect her ability to remain in the U.S. and continue her studies?", "choices": ["Yes \u2014 an expired visa stamp means she is automatically out of status and must leave the country.", "No \u2014 the visa stamp is only required for re-entry after international travel; her I-94 and continued compliance with F-1 requirements is what governs her ability to remain and study in the U.S.", "Yes \u2014 she must renew the visa stamp at a U.S. embassy within 30 days, even without travel plans.", "No \u2014 once a visa stamp expires, F-1 status itself never needs to be renewed again."], "answer": 1, "pts": 4}, {"q": "What is the key structural difference between the H-1B and O-1 visa categories?", "choices": ["O-1 has an annual lottery; H-1B does not.", "H-1B is subject to an annual numerical cap and lottery; O-1 has no cap and no lottery and may be filed at any time.", "O-1 requires a specialty occupation; H-1B requires extraordinary ability.", "There is no meaningful difference \u2014 both have identical caps."], "answer": 1, "pts": 4}, {"q": "Which of the following best describes a key difference between the L-1A and L-1B nonimmigrant visa categories?", "choices": ["L-1A is for managers and executives; L-1B is for employees with specialized knowledge.", "L-1A has no maximum duration of stay; L-1B is limited to 1 year.", "L-1A requires no relationship to a foreign company; L-1B requires a multinational employer.", "L-1A and L-1B are identical in every respect except the filing fee."], "answer": 0, "pts": 4}, {"q": "Which of the following accurately distinguishes EB-5 from E-2 in terms of immigration outcome?", "choices": ["Both lead directly to a green card with no conditions.", "EB-5 is a nonimmigrant category; E-2 is an immigrant category.", "EB-5 leads to a green card (conditional, then permanent); E-2 is a nonimmigrant category that does not by itself lead to permanent residence.", "E-2 requires a minimum $1.05 million investment; EB-5 has no minimum investment requirement."], "answer": 2, "pts": 4}, {"q": "On the Visa Bulletin, an applicant's priority date is March 2024. The Final Action Date for her category and country is listed as 'C.' What does this mean?", "choices": ["Her category is closed \u2014 no visas are available.", "Her priority date must wait until the date listed is later than March 2024.", "'C' means Current \u2014 a visa is immediately available and she may proceed with her case now.", "She must file a new petition because 'C' indicates her case was cancelled."], "answer": 2, "pts": 4}, {"q": "What is the precise relationship between Form I-765 and Form I-766?", "choices": ["They are two names for the same form.", "I-765 is the application for employment authorization; I-766 is the physical Employment Authorization Document (EAD) card issued after approval.", "I-765 is for F-1 students only; I-766 is for all other visa categories.", "I-766 must be filed first, followed by I-765."], "answer": 1, "pts": 4}, {"q": "Under the DHS proposed rule discussed in Week 7, which of the following describes the rule's treatment of a student moving from an ESL program to an undergraduate degree program?", "choices": ["It would be prohibited as a same-level program change.", "It would be considered an upward change in educational level and would start a new program clock, which is permitted under the rule.", "It would require the student to leave the U.S. and reapply for a new visa.", "It would have no effect on the student's clock at all."], "answer": 1, "pts": 4}, {"q": "During a home visit by immigration enforcement, an ICE officer shows an administrative warrant (Form I-200). What is the legal effect of this document regarding entry into the home?", "choices": ["It legally requires the resident to open the door and allow entry.", "It has the same legal force as a judicial warrant signed by a judge.", "It does NOT authorize entry into the home without consent \u2014 only a judicial warrant signed by a judge can do that.", "It authorizes entry only between 6 a.m. and 10 p.m."], "answer": 2, "pts": 4}, {"q": "A U.S. citizen files Form I-130 for her unmarried son when he is 20 years old. Three years later, when a visa number becomes available, he is 23. What is the most accurate outcome?", "choices": ["He remains an Immediate Relative because his age at filing is what controls.", "He has 'aged out' of Immediate Relative status and may fall into the F-1 preference category instead, though the Child Status Protection Act may help in some circumstances.", "The petition is automatically void and must be refiled.", "He becomes a Lawful Permanent Resident automatically at age 21 regardless of the petition."], "answer": 1, "pts": 4}, {"q": "A petitioner receives a Request for Evidence (RFE). What is the correct way to determine the response deadline?", "choices": ["All RFEs have exactly the same 30-day deadline, regardless of what the notice says.", "The applicant should check the specific deadline stated in the RFE notice itself, since the response period can vary and is printed on the document.", "There is no deadline; RFEs may be answered at any time without consequence.", "The deadline is always 1 year from the date of notice for every RFE."], "answer": 1, "pts": 4}];
+const MC_MULTI = [{"q": "Which of the following qualify as Immediate Relatives of a U.S. citizen? (Select ALL that apply)", "choices": ["Spouse of the U.S. citizen", "Unmarried child under 21 of the U.S. citizen", "Parent of the U.S. citizen, if the citizen is at least 21 years old", "Married son or daughter of the U.S. citizen", "Brother or sister of the U.S. citizen"], "answers": [0, 1, 2], "pts": 6}, {"q": "Under the 2022 USCIS public charge rule discussed in class, which of the following benefits generally COUNT heavily against an applicant in the public charge analysis? (Select ALL that apply)", "choices": ["SSI (Supplemental Security Income)", "SNAP (food stamps)", "TANF (Temporary Assistance for Needy Families)", "Non-emergency Medicaid", "Long-term institutional care at government expense"], "answers": [0, 2, 4], "pts": 6}, {"q": "Which of the following documents should prompt a person to contact a licensed immigration attorney as soon as possible because of an associated deadline or serious legal consequence? (Select ALL that apply)", "choices": ["Form I-797 Approval Notice", "Request for Evidence (RFE)", "Notice to Appear (NTA)", "A routine Form I-94 printout with no errors", "A Form I-797 Receipt Notice confirming a petition was received"], "answers": [1, 2], "pts": 6}, {"q": "Which of the following statements about DACA (Deferred Action for Childhood Arrivals) are TRUE based on its current status discussed in class? (Select ALL that apply)", "choices": ["DACA provides temporary protection from deportation.", "DACA provides a direct path to a green card.", "DACA recipients may be issued an Employment Authorization Document (EAD).", "Having DACA guarantees protection from all immigration enforcement actions.", "As of this semester, USCIS has been accepting and processing DACA renewal requests."], "answers": [0, 2, 4], "pts": 6}, {"q": "Which of the following can put a Lawful Permanent Resident (LPR) at risk of losing their status? (Select ALL that apply)", "choices": ["Certain criminal convictions, including aggravated felonies", "Voting in a U.S. federal, state, or local election", "Filing U.S. tax returns on worldwide income as required", "An absence from the U.S. of 12 months or more without a Re-Entry Permit", "Renewing a green card on time using Form I-90"], "answers": [0, 1, 3], "pts": 6}, {"q": "Which of the following federal agencies could realistically be involved at some stage of a single removal (deportation) case? (Select ALL that apply)", "choices": ["ICE \u2014 Immigration and Customs Enforcement", "EOIR \u2014 Executive Office for Immigration Review", "DOL \u2014 Department of Labor", "CBP \u2014 Customs and Border Protection", "USCIS \u2014 U.S. Citizenship and Immigration Services"], "answers": [0, 1, 3, 4], "pts": 6}];
+const TF_FIX = [{"statement": "A Lawful Permanent Resident (LPR) has the same right to vote in U.S. elections as a U.S. citizen.", "isTrue": false, "pts": 5}, {"statement": "An RFE (Request for Evidence) means that USCIS has already denied the application and the decision cannot be changed.", "isTrue": false, "pts": 5}, {"statement": "Under the family-based immigration system, Immediate Relatives of U.S. citizens are not subject to the same annual numerical caps that apply to preference categories like F-1 through F-4.", "isTrue": true, "pts": 5}, {"statement": "A conditional green card based on marriage is valid for 2 years and requires the couple to jointly file Form I-751 within the 90-day window before it expires.", "isTrue": true, "pts": 5}, {"statement": "Under the Fifth Amendment, a noncitizen has the right to remain silent and does not have to answer questions about their immigration status during an enforcement encounter.", "isTrue": true, "pts": 5}];
+const MATCHING_SETS = [{"instructions": "Match each form number on the left to its correct purpose on the right. Write the corresponding letter next to each number.", "items": [{"form": "I-130"}, {"form": "I-140"}, {"form": "I-485"}, {"form": "I-751"}, {"form": "I-765"}, {"form": "I-862"}, {"form": "I-90"}, {"form": "N-400"}], "definitions": ["A \u2014 Petition for Alien Relative (establishes a family relationship and sets a priority date)", "B \u2014 Immigrant Petition for Alien Worker (establishes an employment-based relationship and sets a priority date)", "C \u2014 Application to Register Permanent Residence or Adjust Status (the green card application filed from inside the U.S.)", "D \u2014 Petition to Remove Conditions on Residence (removes conditions on a 2-year conditional green card)", "E \u2014 Application for Employment Authorization (requests permission to work and the EAD card)", "F \u2014 Notice to Appear (initiates removal proceedings in immigration court)", "G \u2014 Application to Replace Permanent Resident Card (renews a standard 10-year green card)", "H \u2014 Application for Naturalization (the application for U.S. citizenship)"], "correctMap": {"I-130": "A", "I-140": "B", "I-485": "C", "I-751": "D", "I-765": "E", "I-862": "F", "I-90": "G", "N-400": "H"}, "pts": 8}, {"instructions": "Match each visa or status category on the left to its correct description on the right. Write the corresponding letter next to each item.", "items": [{"form": "F-1"}, {"form": "H-1B"}, {"form": "O-1"}, {"form": "TN"}, {"form": "E-2"}, {"form": "EB-5"}, {"form": "DACA"}, {"form": "LPR"}], "definitions": ["A \u2014 Nonimmigrant status for academic students; uses D/S and requires maintaining full-time enrollment", "B \u2014 Nonimmigrant work visa for specialty occupations; subject to an annual cap and lottery", "C \u2014 Nonimmigrant visa for individuals with extraordinary ability; no annual cap and no lottery", "D \u2014 Nonimmigrant status available only to Canadian and Mexican professionals under USMCA", "E \u2014 Nonimmigrant status for treaty investors who have made a substantial investment in an active U.S. business", "F \u2014 Immigrant investor category requiring a qualifying investment and creation of U.S. jobs; leads to a green card", "G \u2014 Provides temporary protection from deportation and work authorization, but is not a path to a green card on its own", "H \u2014 Status held by a Lawful Permanent Resident; allows living and working permanently in the U.S. but does not include the right to vote"], "correctMap": {"F-1": "A", "H-1B": "B", "O-1": "C", "TN": "D", "E-2": "E", "EB-5": "F", "DACA": "G", "LPR": "H"}, "pts": 10}, {"instructions": "Match each scenario on the left to the most relevant document or process on the right. Write the corresponding letter next to each number.", "items": [{"form": "1. Petitioner needs more information before USCIS can decide a case"}, {"form": "2. A person is being placed into removal proceedings"}, {"form": "3. An LPR will be abroad for 14 months and wants to protect their status"}, {"form": "4. A conditional resident's 2-year green card is about to expire"}, {"form": "5. An applicant's priority date is current and they are inside the U.S."}], "definitions": ["A \u2014 File Form I-131 (Re-Entry Permit) before departing", "B \u2014 File Form I-751 within the 90-day window before expiration", "C \u2014 Receive a Request for Evidence (RFE)", "D \u2014 File Form I-485 to adjust status", "E \u2014 Receive a Notice to Appear (Form I-862)"], "correctMap": {"1. Petitioner needs more information before USCIS can decide a case": "C", "2. A person is being placed into removal proceedings": "E", "3. An LPR will be abroad for 14 months and wants to protect their status": "A", "4. A conditional resident's 2-year green card is about to expire": "B", "5. An applicant's priority date is current and they are inside the U.S.": "D"}, "pts": 10}];
+
+let studentName = "", studentGroup = "";
+let mcSingleAnswers = {};
+let mcMultiAnswers = {};
+let tfAnswers = {};
+let tfFixText = {};
+let matchAnswers = {}; // keyed by setIndex_form
+
+function startExam() {
+  studentName = document.getElementById('studentName').value.trim();
+  studentGroup = document.getElementById('studentGroup').value;
+  if (!studentName || !studentGroup) {
+    alert("Please enter your name and select your campus/group before starting.");
+    return;
+  }
+  document.getElementById('studentForm').style.display = 'none';
+  document.getElementById('progressBar').style.display = 'flex';
+  renderExam();
+  document.getElementById('examBody').style.display = 'block';
+  document.getElementById('submitSection').style.display = 'block';
+  window.scrollTo(0,0);
+}
+
+function renderExam() {
+  let html = '';
+
+  html += '<div class="section-title">Part 1 &mdash; Multiple Choice (Select ONE Best Answer)</div>';
+  html += '<div class="section-sub">' + MC_SINGLE.length + ' questions &middot; ' + MC_SINGLE.reduce((s,q)=>s+q.pts,0) + ' points total</div>';
+  MC_SINGLE.forEach((q, i) => {
+    html += '<div class="qcard"><div class="qnum">Question ' + (i+1) + ' &middot; ' + q.pts + ' pts</div>';
+    html += '<div class="qtext">' + q.q + '</div>';
+    q.choices.forEach((c, ci) => {
+      html += '<label class="choice" id="mcs_' + i + '_' + ci + '">';
+      html += '<input type="radio" name="mcs_' + i + '" value="' + ci + '" onchange="selectMCSingle(' + i + ',' + ci + ')" />';
+      html += '<span>' + c + '</span></label>';
+    });
+    html += '</div>';
+  });
+
+  html += '<div class="section-title">Part 2 &mdash; Multiple Choice (Select ALL That Apply)</div>';
+  html += '<div class="section-sub">' + MC_MULTI.length + ' questions &middot; ' + MC_MULTI.reduce((s,q)=>s+q.pts,0) + ' points total &middot; Each question may have more than one correct answer. Select every choice you believe is correct.</div>';
+  MC_MULTI.forEach((q, i) => {
+    html += '<div class="qcard"><div class="qnum">Question ' + (MC_SINGLE.length+i+1) + ' &middot; ' + q.pts + ' pts<span class="multi-note">SELECT ALL THAT APPLY</span></div>';
+    html += '<div class="qtext">' + q.q + '</div>';
+    q.choices.forEach((c, ci) => {
+      html += '<label class="choice" id="mcm_' + i + '_' + ci + '">';
+      html += '<input type="checkbox" onchange="toggleMCMulti(' + i + ',' + ci + ')" />';
+      html += '<span>' + c + '</span></label>';
+    });
+    html += '</div>';
+  });
+
+  html += '<div class="section-title">Part 3 &mdash; True or False (Correct the False Statements)</div>';
+  html += '<div class="section-sub">' + TF_FIX.length + ' statements &middot; ' + TF_FIX.reduce((s,q)=>s+q.pts,0) + ' points total &middot; If you mark a statement FALSE, you must also write the correct version in the box that appears.</div>';
+  TF_FIX.forEach((q, i) => {
+    html += '<div class="qcard"><div class="qnum">Question ' + (MC_SINGLE.length+MC_MULTI.length+i+1) + ' &middot; ' + q.pts + ' pts</div>';
+    html += '<div class="qtext">' + q.statement + '</div>';
+    html += '<div class="tf-buttons">';
+    html += '<div class="tf-btn" id="tf_' + i + '_true" onclick="selectTF(' + i + ',true)">TRUE</div>';
+    html += '<div class="tf-btn" id="tf_' + i + '_false" onclick="selectTF(' + i + ',false)">FALSE</div>';
+    html += '</div>';
+    html += '<div class="fix-box" id="fixbox_' + i + '">';
+    html += '<label>If FALSE, write the corrected statement here:</label>';
+    html += '<textarea id="fixtext_' + i + '" onchange="saveFixText(' + i + ')" placeholder="Write the correct version of this statement..."></textarea>';
+    html += '</div></div>';
+  });
+
+  let qCounter = MC_SINGLE.length + MC_MULTI.length + TF_FIX.length;
+  MATCHING_SETS.forEach((mset, si) => {
+    qCounter++;
+    html += '<div class="section-title">Part ' + (4+si) + ' &mdash; Matching</div>';
+    html += '<div class="section-sub">' + mset.pts + ' points total &middot; ' + mset.instructions + '</div>';
+    html += '<div class="qcard">';
+    html += '<div class="def-list">' + mset.definitions.join('<br/>') + '</div>';
+    html += '<table class="match-table">';
+    mset.items.forEach((item, i) => {
+      html += '<tr><td class="formcell">' + item.form + '</td><td>';
+      html += '<select onchange="saveMatch(' + si + ',\'' + item.form.replace(/'/g, "\\'") + '\', this.value)"><option value="">--</option>';
+      mset.definitions.forEach(d => {
+        const letter = d.split(' — ')[0].trim();
+        html += '<option value="' + letter + '">' + letter + '</option>';
+      });
+      html += '</select></td></tr>';
+    });
+    html += '</table></div>';
+  });
+
+  document.getElementById('examBody').innerHTML = html;
+  updateProgress();
+}
+
+function selectMCSingle(qi, ci) {
+  mcSingleAnswers[qi] = ci;
+  document.querySelectorAll('[id^="mcs_' + qi + '_"]').forEach(el => el.classList.remove('selected'));
+  document.getElementById('mcs_' + qi + '_' + ci).classList.add('selected');
+  updateProgress();
+}
+
+function toggleMCMulti(qi, ci) {
+  if (!mcMultiAnswers[qi]) mcMultiAnswers[qi] = [];
+  const idx = mcMultiAnswers[qi].indexOf(ci);
+  const el = document.getElementById('mcm_' + qi + '_' + ci);
+  if (idx >= 0) {
+    mcMultiAnswers[qi].splice(idx, 1);
+    el.classList.remove('selected');
+  } else {
+    mcMultiAnswers[qi].push(ci);
+    el.classList.add('selected');
+  }
+  updateProgress();
+}
+
+function selectTF(qi, val) {
+  tfAnswers[qi] = val;
+  document.getElementById('tf_' + qi + '_true').classList.toggle('true-sel', val === true);
+  document.getElementById('tf_' + qi + '_false').classList.toggle('false-sel', val === false);
+  const fixbox = document.getElementById('fixbox_' + qi);
+  if (val === false) { fixbox.classList.add('show'); } else { fixbox.classList.remove('show'); }
+  updateProgress();
+}
+
+function saveFixText(qi) {
+  tfFixText[qi] = document.getElementById('fixtext_' + qi).value;
+}
+
+function saveMatch(setIdx, form, val) {
+  matchAnswers[setIdx + '_' + form] = val;
+  updateProgress();
+}
+
+function updateProgress() {
+  let answered = 0;
+  let totalItems = MC_SINGLE.length + MC_MULTI.length + TF_FIX.length;
+  MATCHING_SETS.forEach(m => totalItems += m.items.length);
+  answered += Object.keys(mcSingleAnswers).length;
+  answered += Object.keys(mcMultiAnswers).filter(k => mcMultiAnswers[k].length > 0).length;
+  answered += Object.keys(tfAnswers).length;
+  answered += Object.keys(matchAnswers).filter(k => matchAnswers[k] !== "").length;
+  const pct = totalItems > 0 ? Math.round((answered / totalItems) * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = answered + ' / ' + totalItems + ' answered';
+}
+
+function gradeExam() {
+  let earnedRaw = 0;
+  let mcSingleDetail = [], mcMultiDetail = [], tfDetail = [], matchSetDetails = [];
+
+  MC_SINGLE.forEach((q, i) => {
+    const given = mcSingleAnswers[i];
+    const correct = given === q.answer;
+    if (correct) earnedRaw += q.pts;
+    mcSingleDetail.push({ q: q.q, given: given !== undefined ? q.choices[given] : "(no answer)", correctAns: q.choices[q.answer], correct, pts: correct ? q.pts : 0, maxPts: q.pts });
+  });
+
+  MC_MULTI.forEach((q, i) => {
+    const given = (mcMultiAnswers[i] || []).slice().sort();
+    const correctSet = q.answers.slice().sort();
+    const isCorrect = JSON.stringify(given) === JSON.stringify(correctSet);
+    if (isCorrect) earnedRaw += q.pts;
+    mcMultiDetail.push({ q: q.q, given: given.map(idx => q.choices[idx]).join(" | ") || "(no answer)", correctAns: correctSet.map(idx => q.choices[idx]).join(" | "), correct: isCorrect, pts: isCorrect ? q.pts : 0, maxPts: q.pts });
+  });
+
+  TF_FIX.forEach((q, i) => {
+    const given = tfAnswers[i];
+    const correct = given === q.isTrue;
+    if (correct) earnedRaw += q.pts;
+    tfDetail.push({ statement: q.statement, given: given === undefined ? "(no answer)" : (given ? "TRUE" : "FALSE"), correctAns: q.isTrue ? "TRUE" : "FALSE", correct, pts: correct ? q.pts : 0, maxPts: q.pts, studentFix: tfFixText[i] || "(none provided)" });
+  });
+
+  let totalMaxRaw = MC_SINGLE.reduce((s,q)=>s+q.pts,0) + MC_MULTI.reduce((s,q)=>s+q.pts,0) + TF_FIX.reduce((s,q)=>s+q.pts,0);
+
+  MATCHING_SETS.forEach((mset, si) => {
+    let correctCount = 0;
+    let detail = [];
+    mset.items.forEach(item => {
+      const given = matchAnswers[si + '_' + item.form];
+      const correctLetter = mset.correctMap[item.form];
+      const correct = given === correctLetter;
+      if (correct) correctCount++;
+      detail.push({ item: item.form, given: given || "(no answer)", correctAns: correctLetter, correct });
+    });
+    const ptsEarned = Math.round((correctCount / mset.items.length) * mset.pts * 10) / 10;
+    earnedRaw += ptsEarned;
+    totalMaxRaw += mset.pts;
+    matchSetDetails.push({ setNum: si+1, correctCount, totalItems: mset.items.length, ptsEarned, maxPts: mset.pts, detail });
+  });
+
+  const scaledScore = Math.round((earnedRaw / totalMaxRaw) * 100 * 10) / 10;
+
+  return { mcSingleDetail, mcMultiDetail, tfDetail, matchSetDetails, earnedRaw, totalMaxRaw, scaledScore };
+}
+
+function buildEmailBody(grading) {
+  let lines = [];
+  lines.push("══════════════════════════════════════════");
+  lines.push("FINAL EXAM SUBMISSION");
+  lines.push("Principles of U.S. Immigration Law — Spring 2026");
+  lines.push("══════════════════════════════════════════");
+  lines.push("");
+  lines.push("Student Name:  " + studentName);
+  lines.push("Campus/Group:  " + studentGroup);
+  lines.push("Submitted:     " + new Date().toLocaleString());
+  lines.push("");
+  lines.push("──────────────────────────────────────────");
+  lines.push("FINAL SCORE: " + grading.scaledScore + " / 100   (raw: " + grading.earnedRaw + " / " + grading.totalMaxRaw + ")");
+  lines.push("This exam counts for 40% of the student's final grade.");
+  lines.push("──────────────────────────────────────────");
+  lines.push("");
+
+  lines.push("═══ PART 1 — MULTIPLE CHOICE (SINGLE ANSWER) ═══");
+  grading.mcSingleDetail.forEach((d, i) => {
+    lines.push((i+1) + ". [" + (d.correct ? "✓ CORRECT" : "✗ WRONG") + ", " + d.pts + "/" + d.maxPts + " pts]");
+    lines.push("   Q: " + d.q);
+    lines.push("   Student answered: " + d.given);
+    if (!d.correct) lines.push("   Correct answer: " + d.correctAns);
+    lines.push("");
+  });
+
+  lines.push("═══ PART 2 — MULTIPLE CHOICE (SELECT ALL THAT APPLY) ═══");
+  grading.mcMultiDetail.forEach((d, i) => {
+    lines.push((i+1) + ". [" + (d.correct ? "✓ CORRECT" : "✗ WRONG") + ", " + d.pts + "/" + d.maxPts + " pts]");
+    lines.push("   Q: " + d.q);
+    lines.push("   Student selected: " + d.given);
+    if (!d.correct) lines.push("   Correct answer(s): " + d.correctAns);
+    lines.push("");
+  });
+
+  lines.push("═══ PART 3 — TRUE/FALSE (CORRECT THE FALSE STATEMENTS) ═══");
+  grading.tfDetail.forEach((d, i) => {
+    lines.push((i+1) + ". [" + (d.correct ? "✓ CORRECT" : "✗ WRONG") + ", " + d.pts + "/" + d.maxPts + " pts]");
+    lines.push("   Statement: " + d.statement);
+    lines.push("   Student answered: " + d.given + " (correct answer: " + d.correctAns + ")");
+    lines.push("   Student's corrected version: " + d.studentFix);
+    lines.push("");
+  });
+
+  grading.matchSetDetails.forEach(mset => {
+    lines.push("═══ MATCHING SET " + mset.setNum + " ═══");
+    lines.push("Score: " + mset.correctCount + " / " + mset.totalItems + " correct (" + mset.ptsEarned + " / " + mset.maxPts + " pts)");
+    mset.detail.forEach(d => {
+      lines.push("   " + d.item + " → student: " + d.given + "  |  correct: " + d.correctAns + "  " + (d.correct ? "✓" : "✗"));
+    });
+    lines.push("");
+  });
+
+  lines.push("══════════════════════════════════════════");
+  lines.push("FINAL SCORE: " + grading.scaledScore + " / 100");
+  lines.push("══════════════════════════════════════════");
+
+  return lines.join("\n");
+}
+
+function submitExam() {
+  let totalItems = MC_SINGLE.length + MC_MULTI.length + TF_FIX.length;
+  MATCHING_SETS.forEach(m => totalItems += m.items.length);
+
+  if (Object.keys(mcSingleAnswers).length < MC_SINGLE.length) {
+    if (!confirm("You have not answered all Part 1 questions. Submit anyway?")) return;
+  }
+
+  const grading = gradeExam();
+  const emailBody = buildEmailBody(grading);
+  const statusMsg = document.getElementById('statusMsg');
+  const submitBtn = document.getElementById('submitBtn');
+
+  submitBtn.disabled = true;
+  statusMsg.className = 'status-msg sending';
+  statusMsg.textContent = 'Sending your results to your instructor...';
+
+  const sendPromise = emailConfigured
+    ? emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        subject: "Final Exam Submission — " + studentName + " (" + studentGroup + ")",
+        message: emailBody
+      })
+    : Promise.resolve();
+
+  sendPromise.then(() => {
+    statusMsg.className = 'status-msg success';
+    statusMsg.textContent = '✓ Your exam has been submitted and sent to your instructor.';
+    showResultCard(grading);
+    document.getElementById('submitSection').style.display = 'none';
+  }).catch((err) => {
+    statusMsg.className = 'status-msg error';
+    const errDetail = (err && err.text) ? err.text : (err && err.message) ? err.message : JSON.stringify(err);
+    statusMsg.innerHTML = '⚠ There was an error sending your results automatically.<br/>' +
+      '<b>Error detail:</b> ' + errDetail + '<br/><br/>' +
+      'Your answers have NOT been lost. Click the button below to copy your full results, ' +
+      'then paste them into an email to your instructor right away.';
+    const copyBtn = document.createElement('button');
+    copyBtn.textContent = 'Copy My Results to Clipboard';
+    copyBtn.className = 'submit-btn';
+    copyBtn.style.marginTop = '12px';
+    copyBtn.style.background = '#7A5200';
+    copyBtn.onclick = function() {
+      navigator.clipboard.writeText(emailBody).then(() => {
+        copyBtn.textContent = '✓ Copied! Now paste into an email to your instructor.';
+      }).catch(() => {
+        alert("Could not copy automatically. Please screenshot this entire page instead.");
+      });
+    };
+    statusMsg.appendChild(document.createElement('br'));
+    statusMsg.appendChild(copyBtn);
+    showResultCard(grading);
+    submitBtn.disabled = false;
+    console.error("EmailJS error:", err);
+  });
+}
+
+function showResultCard(grading) {
+  const card = document.getElementById('resultCard');
+  card.style.display = 'block';
+  card.innerHTML =
+    '<div class="result-card">' +
+    '<h2>Exam Submitted</h2>' +
+    '<p style="color:#555; font-size:13.5px;">Thank you, ' + studentName + '. Your final exam has been recorded.</p>' +
+    '<div class="result-score">' + grading.scaledScore + ' / 100</div>' +
+    '<p style="color:#555; font-size:13px;">This exam counts for 40% of your final grade.</p>' +
+    '<div class="result-screenshot-reminder">' +
+    '<b>&#128247; SCREENSHOT THIS PAGE NOW</b>' +
+    '<p>Take a screenshot of this results screen before closing the page. Keep it as proof of submission in case of a system glitch.</p>' +
+    '</div>' +
+    '</div>';
+  window.scrollTo(0, card.offsetTop - 20);
+}
+</script>
+</body>
+</html>
